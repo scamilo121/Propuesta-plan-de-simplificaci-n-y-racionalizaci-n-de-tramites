@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Simplificación y Racionalización de Trámites · ANI</title>
+<style>
+  :root{
+    --navy:#1f3b63; --navy-dark:#16294a; --blue:#2e5a8c; --gold:#c9a227;
+    --ink:#22303f; --muted:#5b6b7c; --line:#d9e2f3; --bg:#f4f7fb; --card:#ffffff;
+    --ok:#1e7a46; --warn:#b7791f; --risk:#b02a37;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:15.5px}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  header.hero{background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 55%,var(--blue) 100%);color:#fff;padding:46px 0 38px;border-bottom:5px solid var(--gold)}
+  .hero .kicker{letter-spacing:.14em;font-size:12.5px;text-transform:uppercase;color:#ffd97a;font-weight:700;margin-bottom:10px}
+  .hero h1{font-size:33px;line-height:1.2;font-weight:800;margin-bottom:12px}
+  .hero p.sub{font-size:16.5px;color:#dbe6f5;max-width:860px}
+  .badges{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+  .badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:600}
+  nav.toc{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(31,59,99,.08)}
+  nav.toc ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px;padding:8px 0;margin:0}
+  nav.toc a{display:block;padding:7px 11px;border-radius:8px;text-decoration:none;color:var(--navy);font-size:13px;font-weight:600}
+  nav.toc a:hover{background:var(--bg);color:var(--blue)}
+  section{padding:38px 0 8px}
+  h2.sec{font-size:23px;color:var(--navy);font-weight:800;margin-bottom:6px;padding-left:13px;border-left:5px solid var(--gold)}
+  h2.sec .n{color:var(--blue);font-weight:700}
+  .lead{color:var(--muted);margin-bottom:18px;max-width:900px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;box-shadow:0 1px 4px rgba(31,59,99,.06)}
+  .card h3{font-size:15.5px;color:var(--navy);margin-bottom:8px}
+  .card h4{font-size:13.5px;color:var(--blue);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.03em}
+  .card ul{margin-left:17px;color:var(--ink);font-size:14.3px}
+  .card li{margin-bottom:5px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:12px;padding:16px;text-align:center}
+  .kpi .big{font-size:31px;font-weight:800;color:var(--navy);line-height:1.1}
+  .kpi .lbl{font-size:13px;color:var(--muted);margin-top:6px}
+  .kpi.gold{border-top-color:var(--gold)} .kpi.ok{border-top-color:var(--ok)}
+  .tblwrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 4px rgba(31,59,99,.06)}
+  table{border-collapse:collapse;width:100%;font-size:13.6px;min-width:640px}
+  th{background:var(--navy);color:#fff;text-align:left;padding:10px 11px;font-weight:700;font-size:13px;position:sticky;top:0}
+  td{padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:nth-child(even){background:#f7faff}
+  tbody tr:hover{background:#eef4fd}
+  td b, td strong{color:var(--navy)}
+  .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11.8px;font-weight:700;white-space:nowrap}
+  .p-line{background:#d9f2e3;color:var(--ok)} .p-part{background:#fdf0cd;color:var(--warn)}
+  .p-pres{background:#fbe0e2;color:var(--risk)} .p-no{background:#e7edf7;color:var(--blue)}
+  .eje{position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:16px 18px}
+  .eje.e1{border-left-color:#b02a37}.eje.e2{border-left-color:#b7791f}.eje.e3{border-left-color:#1e7a46}
+  .eje.e4{border-left-color:#5b3fb6}.eje.e5{border-left-color:var(--navy)}
+  .eje .tag{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .eje h3{font-size:16px;color:var(--navy);margin:3px 0 7px}
+  .eje ol{margin-left:18px;font-size:14.2px}
+  .eje ol li{margin-bottom:5px}
+  .eje .prod{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-size:13.4px;color:var(--blue);font-weight:600}
+  .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:6px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 13px;text-align:center}
+  .step .ph{font-weight:800;color:#fff;background:var(--blue);border-radius:7px;padding:3px 0;font-size:12.5px;margin-bottom:7px}
+  .step.s0 .ph{background:var(--navy)} .step.s4 .ph{background:var(--ok)}
+  .step .dt{font-size:12px;color:var(--gold);font-weight:800}
+  .step .txt{font-size:12.8px;color:var(--muted);margin-top:4px}
+  .gantt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto}
+  .gantt table{min-width:560px;font-size:13px}
+  .gantt th{background:var(--blue)}
+  .gantt td{border:1px solid var(--line);text-align:center;height:34px;padding:4px}
+  .gantt td:first-child{text-align:left;font-weight:600;background:#f7faff;width:40%}
+  .bar{display:inline-block;border-radius:6px;color:#fff;font-size:11px;font-weight:700;padding:3px 6px;min-width:44px}
+  .b-full{background:var(--blue)} .b-part{background:#9db8d6} .b-mile{background:var(--gold);color:#3b2f00}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;margin-bottom:12px}
+  summary{cursor:pointer;padding:14px 18px;font-weight:700;color:var(--navy);font-size:15px;background:#eef4fd;list-style:none}
+  summary::before{content:"▸ ";color:var(--gold)}
+  details[open] summary::before{content:"▾ "}
+  details .body{padding:14px 18px}
+  .note{background:#fff8e6;border:1px solid #f0dfA8;border-left:5px solid var(--gold);border-radius:10px;padding:14px 16px;font-size:14.3px;margin-top:14px}
+  .quote{font-style:italic;color:var(--navy);font-size:15px}
+  footer{margin-top:42px;background:var(--navy-dark);color:#cfdcee;padding:26px 0 24px;border-top:5px solid var(--gold)}
+  footer b{color:#fff}
+  footer .small{font-size:12.6px;color:#9fb3cd;margin-top:8px}
+  @media (max-width:640px){.hero h1{font-size:25px}.kpi .big{font-size:26px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Agencia Nacional de Infraestructura · ANI</div>
+    <h1>Plan de Simplificación y Racionalización de Trámites</h1>
+    <p class="sub">Propuesta concreta con metas cuantificables, responsables y cronogramas de ejecución, en cumplimiento de la <b>Instrucción 8 del Memorándum presidencial del 13 de diciembre de 2026</b> — "Simplificación de trámites y eliminación de barreras burocráticas".</p>
+    <div class="badges">
+      <span class="badge">Entrega: primera semana de enero 2027</span>
+      <span class="badge">Horizonte: enero – junio 2027</span>
+      <span class="badge">MIPG V7 · Dimensión 3</span>
+      <span class="badge">Política de Gobierno Digital</span>
+      <span class="badge">Habilitador: ANIscopio</span>
+      <span class="badge">Alcance: 7 trámites + 9 procedimientos</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <ul>
+      <li><a href="#resumen">Resumen</a></li>
+      <li><a href="#fundamento">Fundamento</a></li>
+      <li><a href="#diagnostico">Diagnóstico</a></li>
+      <li><a href="#ejes">5 Ejes</a></li>
+      <li><a href="#tramites">Plan por trámite</a></li>
+      <li><a href="#metas">Metas</a></li>
+      <li><a href="#cronograma">Cronograma</a></li>
+      <li><a href="#gobernanza">Gobernanza</a></li>
+      <li><a href="#riesgos">Riesgos</a></li>
+      <li><a href="#entregables">Entregables</a></li>
+      <li><a href="#normativa">Normativa</a></li>
+      <li><a href="#anexos">Anexos</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ 1. RESUMEN ============ -->
+<section id="resumen">
+  <div class="wrap">
+    <h2 class="sec"><span class="n">1.</span> Resumen ejecutivo</h2>
+    <p class="lead">La ANI presenta este plan para dar <b>cumplimiento ejecutivo a la Instrucción 8 del Memorándum presidencial del 13 de diciembre de 2026</b>, que ordena entregar en la primera semana de enero de 2027 un plan concreto con metas cuantificables, responsables y cronograma, en línea con la consigna: <i>"Menos trámites, menos burocracia y más resultados"</i> y la exigencia de <i>"soluciones concretas y resultados verificables, no diagnósticos interminables"</i>. El plan se estructura en <b>cinco ejes de trabajo</b> sobre un alcance delimitado y verificable: 7 trámites priorizados, 9 procedimientos priorizados para ANIscopio y los habilitadores institucionales (SUIT/GOV.CO, interoperabilidad X-Road/API y el Marco de Gobierno de Datos).</p>
+    <div class="grid g4">
+      <div class="kpi"><div class="big">7/7</div><div class="lbl">trámites con canal 100 % digital integral (línea base: 2/7)</div></div>
+      <div class="kpi gold"><div class="big">≥30 % / ≥50 %</div><div class="lbl">reducción de requisitos redundantes y de tiempo de respuesta</div></div>
+      <div class="kpi ok"><div class="big">9/9 + 7</div><div class="lbl">procedimientos priorizados en ANIscopio y módulos de trámite operando</div></div>
+      <div class="kpi"><div class="big">≥2</div><div class="lbl">acuerdos de interoperabilidad firmados (X-Road/API)</div></div>
+    </div>
+    <div class="note"><b>Trazabilidad con las 8 instrucciones del Memorándum:</b> revisión exhaustiva (Eje 1) · eliminación de trámites innecesarios (Eje 1) · reducción de requisitos, firmas, instancias y tiempos (Ejes 1–2, metas M3, M4, M12) · digitalización, automatización e interoperabilidad (Eje 3, metas M1, M5, M6, M10) · no exigir documentos en poder del Estado (meta M7) · simplificación de la inversión y proyectos productivos (los 7 trámites son concesiones de infraestructura) · eliminación de discrecionalidad (meta M11) · <b>entrega de este plan en enero de 2027 (hito 1)</b>.</div>
+  </div>
+</section>
+
+<!-- ============ 2. FUNDAMENTO ============ -->
+<section id="fundamento">
+  <div class="wrap">
+    <h2 class="sec"><span class="n">2.</span> Fundamento: MIPG V7 Dimensión 3 + Gobierno de Datos</h2>
+    <p class="lead">El plan se ancla en las dos políticas de la Dimensión 3 <b>Relación Estado–Ciudadanías</b> del Modelo MIPG V7 y se apoya en el conjunto documental del Marco de Gobierno de Datos de la ANI.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Política de Simplificación, estandarización y racionalización de trámites (num. 3.9)</h3>
+        <h4>Componente 1 · Inscripción</h4><ul><li>Registro permanente en el SUIT con soporte legal y lenguaje claro (Ley 962/2005; Res. 455/2021) → <b>meta M5: 7/7</b></li></ul>
+        <h4>Componente 2 · Racionalización</h4><ul><li>Estrategia anual de acciones para reducir tiempos, costos y requisitos → <b>Eje 1 · metas M2, M3, M4</b></li></ul>
+        <h4>Componente 3 · Estandarización</h4><ul><li>Formularios únicos y requisitos sin adiciones (art. 5 Decreto 2106/2019) → <b>Eje 2 · metas M6, M7</b></li></ul>
+        <h4>Componente 4 · Transformación digital</h4><ul><li>En línea, interoperabilidad, GOV.CO, digitalización (Res. MinTIC 1519/2160/2893 de 2020; Decreto 088 de 2022) → <b>Eje 3 · metas M1, M9, M10</b></li></ul>
+        <p style="font-size:13.4px;color:var(--muted);margin-top:8px">Criterio diferencial: <b>gradualidad</b>. Desempeño medido por el IDI reportado en el FURAG.</p>
+      </div>
+      <div class="card">
+        <h3>Política de Gobierno Digital (num. 3.10) — 4 habilitadores</h3>
+        <ul>
+          <li><b>Arquitectura:</b> servicios interoperables sobre X-Road/API.</li>
+          <li><b>Seguridad y privacidad:</b> clasificación, etiquetas de sensibilidad y control de acceso.</li>
+          <li><b>Servicios ciudadanos digitales:</b> autenticación, carpeta ciudadana, notificación electrónica.</li>
+          <li><b>Cultura y apropiación:</b> capacitación de grupos funcionales y usuarios externos.</li>
+        </ul>
+        <h3 style="margin-top:14px">Marco de Gobierno de Datos · ANIscopio</h3>
+        <ul>
+          <li><b>Documento Maestro:</b> dato como activo, ciclo de vida de 7 fases (PNID).</li>
+          <li><b>Roles:</b> Administrador de Datos (VPRE), Arquitecto, Gestores del Dato, CIGD.</li>
+          <li><b>Protocolo de Calidad:</b> 7 dimensiones y ciclo Definir → Organizar → Medir → Actuar → Mejorar, con alertas Normal/Alerta/Crítico.</li>
+          <li><b>Plan ANIscopio:</b> sistema misional de 5 modos de transporte, ~30 módulos, datos GPI MinTransporte.</li>
+          <li><b>Interoperabilidad (E3):</b> API sobre X-Road; pendiente: acuerdos con SNR e IGAC.</li>
+        </ul>
+        <div class="note" style="margin-top:10px"><b>ANIscopio como gestor misional de información:</b> bandeja de entrada, trazabilidad del estado, notificaciones, tablero de tiempos de respuesta y repositorio de evidencia, con calidad gobernada por el Protocolo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. DIAGNÓSTICO ============ -->
+<section id="diagnostico">
+  <div class="wrap">
+    <h2 class="sec"><span class="n">3.</span> Diagnóstico de partida (línea base)</h2>
+    <p class="lead"><b>3.1 Los 7 trámites priorizados:</b> 2 en línea (28,6 %), 1 parcialmente en línea y 4 presenciales; 2 sin código SIPG; ninguno con módulo de tramitación trazable en ANIscopio.</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>N°</th><th>Trámite</th><th>Responsable</th><th>Canal actual</th><th>Normatividad</th><th>SIPG</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Autorización para el uso, ocupación e intervención temporal de infraestructura vial concesionada y férrea</td><td>VEJ-GIT-Permisos</td><td><span class="pill p-line">En línea</span></td><td>Res. 716 de 2015</td><td>GCSP-P-001</td></tr>
+          <tr><td>2</td><td>Concepto de viabilidad técnica para ubicación de estaciones de servicio en vías nacionales concesionadas</td><td>VEJ-GIT-Permisos</td><td><span class="pill p-part">Presencial / parcial</span></td><td>Res. 1361 de 2012</td><td>GCSP-P-039</td></tr>
+          <tr><td>3</td><td>Concepto de viabilidad técnica para carga indivisible extradimensionada y/o extrapesada (ancho &gt; 3,0 m; alto &gt; 4,40 m; sobresaliente &gt; 2 m; peso &gt; 52 t)</td><td>VEJ-GIT-Permisos</td><td><span class="pill p-line">En línea</span></td><td>Res. 4959 de 2006</td><td>GCSP-P-038</td></tr>
+          <tr><td>4</td><td>Concesión portuaria</td><td>VEST-Equipo Portuario</td><td><span class="pill p-pres">Presencial</span></td><td>Ley 1ª de 1991; Decreto 1529 de 2026</td><td>EPIT-P-001</td></tr>
+          <tr><td>5</td><td>Concesiones para embarcaderos</td><td>VEST-Equipo Portuario</td><td><span class="pill p-pres">Presencial</span></td><td>Ley 1ª de 1991; Decreto 1529 de 2026</td><td>EPIT-P-001</td></tr>
+          <tr><td>6</td><td>Autorización temporal portuaria</td><td>VGCON-GIT-Portuario</td><td><span class="pill p-pres">Presencial</span></td><td>Ley 1ª de 1991; Decreto 1529 de 2026</td><td><i>Sin código</i></td></tr>
+          <tr><td>7</td><td>Asignación de surcos ferroviarios en la Red Férrea Nacional</td><td>VEJ-GIT-Férreo</td><td><span class="pill p-pres">Presencial</span></td><td>Res. 20243040046045</td><td><i>Sin código</i></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lead" style="margin-top:22px"><b>3.2 Procedimientos priorizados para ANIscopio:</b> resultado del inventario — <b>0 de 9 implementados</b> (SEPG-P-023 figura implementado y mencionado en la actividad 7; SEPG-P-025 tiene ANIscopio relacionado en metadatos de la OETR).</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>#</th><th>Código</th><th>Procedimiento</th><th>Nivel / Proceso</th><th>Estado ANIscopio</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>SEPG-P-001</td><td>Bitácora de Proyectos</td><td>Estratégico – Planeación y gestión</td><td><span class="pill p-no">Debería estar · No implementado</span></td></tr>
+          <tr><td>2</td><td>EPIT-P-001</td><td>Estructuración de Proyectos de Infraestructura Portuaria (Marítimo y Fluvial)</td><td>Misional – Estructuración</td><td><span class="pill p-no">Debería estar · No implementado</span></td></tr>
+          <tr><td>3</td><td>EPIT-P-004</td><td>Socialización de proyectos de Infraestructura</td><td>Misional – Estructuración</td><td><span class="pill p-no">Debería estar · No implementado</span></td></tr>
+          <tr><td>4</td><td>GCSP-P-013</td><td>Reporte financiero de recaudo de peajes, mantenimiento, rendimientos y explotación</td><td>Misional – Contratación y seguimiento</td><td><span class="pill p-no">Debería estar · No implementado</span></td></tr>
+          <tr><td>5</td><td>GCSP-P-014</td><td>Seguimiento a la ejecución de recursos del proyecto en ejecución</td><td>Misional – Contratación y seguimiento</td><td><span class="pill p-no">Debería estar · No implementado</span></td></tr>
+          <tr><td>6</td><td>GCSP-P-018</td><td>Reversiones, manejo operativo de reversiones y terminación de contratos de concesión</td><td>Misional – Contratación y seguimiento</td><td><span class="pill p-no">Debería estar · No implementado</span></td></tr>
+          <tr><td>7</td><td>GCSP-P-020</td><td>Seguimiento a los proyectos del modo férreo</td><td>Misional – Contratación y seguimiento</td><td><span class="pill p-no">Debería estar · No implementado</span></td></tr>
+          <tr><td>8</td><td>GCSP-P-023</td><td>Seguimiento de proyectos de concesión modo carretero</td><td>Misional – Contratación y seguimiento</td><td><span class="pill p-no">Debería estar · No implementado</span></td></tr>
+          <tr><td>9</td><td>GCSP-P-025</td><td>Seguimiento a la gestión predial en proyectos concesionados</td><td>Misional – Contratación y seguimiento</td><td><span class="pill p-no">Debería estar · No implementado</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card"><h3>Brechas transversales</h3><ul>
+        <li><b>Canal:</b> 5 de 7 trámites presenciales; sin seguimiento en línea.</li>
+        <li><b>Estandarización:</b> requisitos sin verificar frente a trámites modelo.</li>
+        <li><b>Interoperabilidad:</b> sin acuerdos vigentes; el ciudadano adjunta documentos públicos.</li>
+        <li><b>Trazabilidad:</b> los trámites no alimentan ANIscopio; sin tablero de tiempos.</li>
+        <li><b>Discrecionalidad:</b> criterios de aprobación no plenamente publicados.</li>
+        <li><b>Gobernanza:</b> faltan Gestores del Dato y acuerdos SNR/IGAC (entregable E3).</li>
+      </ul></div>
+      <div class="card"><h3>Línea base a verificar (Fase 1)</h3><ul>
+        <li>Conteo exacto de <b>requisitos, documentos, firmas e instancias</b> por trámite.</li>
+        <li><b>Días hábiles</b> de tiempo total de respuesta por trámite.</li>
+        <li>Identificación de documentos exigidos que <b>ya reposen en el Estado</b>.</li>
+        <li>Verificación y firma por los responsables de trámite: <b>10 días hábiles de enero de 2027</b>.</li>
+      </ul></div>
+      <div class="card"><h3>Segunda ola vinculada a los trámites</h3><ul>
+        <li><b>GCSP-P-001</b> – Permisos de infraestructura vial y férrea (trámite 1).</li>
+        <li><b>GCSP-P-038</b> – Viabilidad carga indivisible (trámite 3).</li>
+        <li><b>GCSP-P-039</b> – Viabilidad estaciones de servicio (trámite 2).</li>
+        <li>Formalización de los <b>2 trámites sin código SIPG</b> (6 y 7) ante el DAFP.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. EJES ============ -->
+<section id="ejes">
+  <div class="wrap">
+    <h2 class="sec"><span class="n">4.</span> Estrategia: cinco ejes de trabajo</h2>
+    <p class="lead">Objetivo general: <b>optimizar en corto plazo la gestión de los trámites de la ANI</b>, agilizando la atención, automatizando procesos y habilitando la interoperabilidad y el flujo de información a través de ANIscopio.</p>
+    <div class="grid g2">
+      <div class="eje e1">
+        <div class="tag">Eje 1 · Instrucciones 1, 2, 3, 6 y 7</div>
+        <h3>Revisión, supresión y racionalización</h3>
+        <ol>
+          <li>Aplicar el checklist metodológico (Anexo 1) a los 7 trámites en 10 días hábiles (Guía de Racionalización v1, Función Pública).</li>
+          <li>Clasificar cada requisito en <b>suprimir / mantener / digitalizar</b>: soporte legal, duplicados, documentos en poder del Estado, firmas e instancias.</li>
+          <li>Tramitar ante el DAFP la modificación estructural (Res. 455/2021), incluida la formalización de los 2 trámites sin SIPG.</li>
+          <li>Supresión formal por acto motivado (Ley 962/2005; D. 019/2012; D. 2106/2019).</li>
+          <li>Publicar criterios objetivos de aprobación para eliminar discrecionalidad.</li>
+        </ol>
+        <div class="prod">Productos: checklist 7/7 · matriz de supresiones · actos administrativos · criterios publicados</div>
+      </div>
+      <div class="eje e2">
+        <div class="tag">Eje 2 · Componentes 1 y 3 de la política MIPG</div>
+        <h3>Estandarización, inscripción y publicidad</h3>
+        <ol>
+          <li>Actualizar y verificar los 7 trámites en el <b>SUIT</b> con lenguaje claro (Res. 455/2021, arts. 9, 10 y 14).</li>
+          <li>Adoptar <b>formularios únicos</b> y listas de verificación sin adiciones a lo reglamentado.</li>
+          <li>Integrar al portal <b>GOV.CO</b> (Anexo 5 Res. MinTIC 2893/2020; estándares Anexo 2 Res. MinTIC 1519/2020).</li>
+          <li>Publicar costos, términos y responsables en la sede electrónica.</li>
+        </ol>
+        <div class="prod">Productos: 7/7 en SUIT · 7 formularios únicos · integración GOV.CO</div>
+      </div>
+      <div class="eje e3">
+        <div class="tag">Eje 3 · Componente 4 + Política de Gobierno Digital</div>
+        <h3>Digitalización, automatización e interoperabilidad</h3>
+        <ol>
+          <li><b>Radicación, pago, seguimiento y notificación 100 % en línea</b> (Decreto 088/2022; Ley 2052/2020).</li>
+          <li>Carpeta digital con firma electrónica y acuse automático; sin copias físicas.</li>
+          <li>Capa <b>X-Road/API</b> (entregable E3) y acuerdos con <b>SNR, IGAC</b> y <b>GPI MinTransporte</b>: razón social, matrícula, catastro, licencias, concesiones.</li>
+          <li>Validaciones automáticas y reglas de negocio para reducir intervención manual.</li>
+          <li>Aplicar los 4 habilitadores: arquitectura, seguridad/privacidad, servicios ciudadanos digitales y cultura.</li>
+        </ol>
+        <div class="prod">Productos: 7 trámites en línea integral · ≥2 acuerdos · validaciones automáticas · capacitación</div>
+      </div>
+      <div class="eje e4">
+        <div class="tag">Eje 4 · Marco de Gobierno de Datos</div>
+        <h3>ANIscopio como gestor misional de la información</h3>
+        <ol>
+          <li>Implementar los <b>9 procedimientos priorizados</b> + segunda ola (GCSP-P-001/038/039).</li>
+          <li>Construir los <b>7 módulos de trámite</b>: bandeja, radicación única, estado (radicado → revisión → requerimiento → concepto → resolución), notificación, consulta pública y evidencia.</li>
+          <li>Caracterizar cada módulo según el Plan ANIscopio (periodicidad, GPI, dimensiones de calidad, Gestor del Dato).</li>
+          <li>Integrar con el seguimiento de concesiones (carretero, férreo, portuario, fluvial) sin doble digitación.</li>
+          <li>Organizar evidencia por el Protocolo de Repositorios (SharePoint / FileServer / OneDrive con Sensitivity Labels).</li>
+        </ol>
+        <div class="prod">Productos: 9/9 procedimientos · 7 módulos · matrices de calidad · tablero de monitoreo</div>
+      </div>
+      <div class="eje e5">
+        <div class="tag">Eje 5 · Rendición de cuentas</div>
+        <h3>Gobernanza, seguimiento y rendición de cuentas</h3>
+        <ol>
+          <li>Comité Directivo con reuniones quincenales de 30 minutos orientadas a desbloqueo.</li>
+          <li>Tablero de los 14 indicadores con datos de ANIscopio y SUIT bajo el Protocolo de Calidad.</li>
+          <li>Reporte a la Presidencia de la República al cierre de cada fase e informe final en junio de 2027.</li>
+          <li>Articulación con la estrategia anual de racionalización, Plan de Acción, PMI y FURAG/IDI.</li>
+        </ol>
+        <div class="prod">Productos: comité operando · tablero activo · reportes faseles · informe final</div>
+      </div>
+      <div class="card">
+        <h3>Principios rectores</h3>
+        <ul>
+          <li><b>Menos trámites, más resultados:</b> suprimir antes que optimizar.</li>
+          <li><b>Gradualidad MIPG:</b> avance por niveles verificables.</li>
+          <li><b>Trazabilidad total:</b> responsable, fecha, indicador y fuente de verificación.</li>
+          <li><b>Reutilización de datos:</b> no exigir lo que el Estado ya posee.</li>
+          <li><b>Un solo sistema de registro:</b> ANIscopio (misional) · SUIT (público) · GOV.CO (ciudadano).</li>
+          <li><b>Calidad exigible:</b> Protocolo de Calidad del Marco de Gobierno de Datos.</li>
+          <li><b>Seguridad desde el diseño:</b> habilitador de Seguridad y privacidad.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. PLAN POR TRÁMITE ============ -->
+<section id="tramites">
+  <div class="wrap">
+    <h2 class="sec"><span class="n">5.</span> Plan de intervención por trámite</h2>
+    <p class="lead">De la línea base a la meta de junio de 2027, con responsable y plazo por trámite.</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>N°</th><th>Trámite</th><th>De (línea base)</th><th>A (meta jun-2027)</th><th>Responsable</th><th>Plazo</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Autorización temporal vial concesionada y férrea</td><td><span class="pill p-line">En línea</span></td><td>En línea integral + seguimiento en ANIscopio + criterios publicados</td><td>VEJ-GIT-Permisos</td><td><b>Abr 2027</b></td></tr>
+          <tr><td>2</td><td>Viabilidad técnica – estaciones de servicio</td><td><span class="pill p-part">Presencial/parcial</span></td><td>100 % en línea + criterios objetivos publicados</td><td>VEJ-GIT-Permisos</td><td><b>Abr 2027</b></td></tr>
+          <tr><td>3</td><td>Viabilidad técnica – carga indivisible/extra dimensionada</td><td><span class="pill p-line">En línea</span></td><td>En línea integral + validación automática de dimensiones y pesos</td><td>VEJ-GIT-Permisos</td><td><b>Abr 2027</b></td></tr>
+          <tr><td>4</td><td>Concesión portuaria</td><td><span class="pill p-pres">Presencial</span></td><td>Radicación y seguimiento en línea; interoperabilidad catastral/registro</td><td>VEST-Equipo Portuario</td><td><b>May 2027</b></td></tr>
+          <tr><td>5</td><td>Concesiones para embarcaderos</td><td><span class="pill p-pres">Presencial</span></td><td>Radicación y seguimiento en línea; interoperabilidad catastral/registro</td><td>VEST-Equipo Portuario</td><td><b>May 2027</b></td></tr>
+          <tr><td>6</td><td>Autorización temporal portuaria</td><td><span class="pill p-pres">Presencial</span></td><td>100 % en línea + formalización de documentación SIPG</td><td>VGCON-GIT-Portuario</td><td><b>Abr 2027</b></td></tr>
+          <tr><td>7</td><td>Asignación de surcos ferroviarios – Red Férrea Nacional</td><td><span class="pill p-pres">Presencial</span></td><td>100 % en línea + formalización SIPG + módulo férreo</td><td>VEJ-GIT-Férreo</td><td><b>May 2027</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card"><h3>Acciones clave · Trámites 1–3 (VEJ-GIT-Permisos)</h3><ul>
+        <li><b>T1:</b> racionalizar requisitos y firmas, publicar criterios, integrar notificación automática y vincular con GCSP-P-001/023. <i>Meta: ≥30 % menos requisitos; ≤50 % tiempo; 100 % notificación electrónica.</i></li>
+        <li><b>T2:</b> completar migración a 100 % en línea (radicación, concepto, notificación) y estandarizar el formato del concepto. <i>Meta: eliminar desplazamientos presenciales.</i></li>
+        <li><b>T3:</b> automatizar validación de ancho &gt; 3,0 m, alto &gt; 4,40 m, sobresaliente &gt; 2 m, peso &gt; 52 t; reutilizar matrícula y licencias. <i>Meta: 100 % validación automática.</i></li>
+      </ul></div>
+      <div class="card"><h3>Acciones clave · Trámites 4–6 (Portuario)</h3><ul>
+        <li><b>T4:</b> eliminar instancias duplicadas de aprobación; interoperabilidad SNR/IGAC vía X-Road. <i>Meta: ≥50 % menos tiempo; ≥2 instancias eliminadas.</i></li>
+        <li><b>T5:</b> formulario único compartido con el T4; canal en línea completo. <i>Meta: ≥50 % menos tiempo; formulario publicado.</i></li>
+        <li><b>T6:</b> formalizar en SIPG ante DAFP (Res. 455/2021); 100 % en línea. <i>Meta: código SIPG + SUIT + ≤50 % tiempo.</i></li>
+      </ul></div>
+      <div class="card"><h3>Acciones clave · Trámite 7 (Férreo)</h3><ul>
+        <li>Formalizar en SIPG el trámite de surcos.</li>
+        <li>Digitalizar mapa de surcos y solicitud con <b>validación automática de disponibilidad</b>.</li>
+        <li>Radicación y notificación en línea.</li>
+        <li>Módulo férreo en ANIscopio articulado con <b>GCSP-P-020</b>.</li>
+        <li><i>Meta: código SIPG + 100 % en línea + disponibilidad automática.</i></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. METAS ============ -->
+<section id="metas">
+  <div class="wrap">
+    <h2 class="sec"><span class="n">6.</span> Metas cuantificables — 14 indicadores</h2>
+    <p class="lead">Cada indicador tiene línea base, meta, plazo, responsable y fuente de verificación. Medición al cierre de junio de 2027.</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>ID</th><th>Indicador</th><th>Línea base (ene-2027)</th><th>Meta (jun-2027)</th><th>Plazo</th><th>Responsable</th><th>Verificación</th></tr></thead>
+        <tbody>
+          <tr><td><b>M1</b></td><td>Trámites con canal de atención 100 % digital e integral</td><td>2/7 (28,6 %)</td><td><b>7/7 (100 %)</b></td><td>Jun 2027</td><td>VEJ-GIT-Permisos, VEST, VGCON</td><td>Registro de canales / ANIscopio</td></tr>
+          <tr><td><b>M2</b></td><td>Trámites con revisión de requisitos completada (checklist)</td><td>0/7</td><td><b>7/7</b></td><td>Feb 2027</td><td>Coordinación Ejecutiva (VPRE–GIT TIC)</td><td>Checklist firmado (Anexo 1)</td></tr>
+          <tr><td><b>M3</b></td><td>Requisitos, documentos e instancias redundantes suprimidos</td><td>0 (base Fase 1)</td><td><b>≥30 %</b> del inventario</td><td>Mar 2027</td><td>Vicepresidencia Jurídica + responsables</td><td>Matriz de supresiones + actos</td></tr>
+          <tr><td><b>M4</b></td><td>Tiempo total de respuesta por trámite (días hábiles)</td><td>Línea base Fase 1</td><td><b>≤50 %</b> del tiempo base en 7/7</td><td>Jun 2027</td><td>Responsables de cada trámite</td><td>Tablero ANIscopio / SUIT</td></tr>
+          <tr><td><b>M5</b></td><td>Trámites verificados y actualizados en SUIT con lenguaje claro</td><td>Por verificar</td><td><b>7/7</b></td><td>Feb 2027</td><td>Coordinación Ejecutiva</td><td>Captura del registro SUIT</td></tr>
+          <tr><td><b>M6</b></td><td>Formularios únicos publicados e integrados a GOV.CO</td><td>0/7</td><td><b>7/7</b></td><td>Mar 2027</td><td>GIT TIC</td><td>Publicación GOV.CO / sede electrónica</td></tr>
+          <tr><td><b>M7</b></td><td>Documentos exigidos que ya reposen en el Estado, eliminados</td><td>0 (base Fase 1)</td><td><b>≥80 %</b> de los identificados</td><td>Mar 2027</td><td>GIT TIC + VPRE</td><td>Matriz de interoperabilidad</td></tr>
+          <tr><td><b>M8</b></td><td>Procedimientos priorizados implementados en ANIscopio</td><td><b>0/9</b></td><td><b>9/9</b></td><td>May 2027</td><td>VPRE–GIT TIC + Gestores del Dato</td><td>Módulos habilitados</td></tr>
+          <tr><td><b>M9</b></td><td>Módulos de trámite operando en ANIscopio</td><td>0/7</td><td><b>7/7</b></td><td>May 2027</td><td>VPRE–GIT TIC</td><td>Despliegue funcional por trámite</td></tr>
+          <tr><td><b>M10</b></td><td>Acuerdos de interoperabilidad firmados y en operación</td><td>0 vigentes (SNR/IGAC en trámite)</td><td><b>≥2 acuerdos</b> + GPI operativo</td><td>May 2027</td><td>VPRE + Vicepresidencia Jurídica</td><td>Acuerdos / interfaces activas</td></tr>
+          <tr><td><b>M11</b></td><td>Trámites con criterios objetivos de aprobación publicados</td><td>0/7</td><td><b>7/7</b></td><td>Mar 2027</td><td>Responsables de cada trámite</td><td>Sede electrónica</td></tr>
+          <tr><td><b>M12</b></td><td>Instancias de aprobación y firmas por trámite</td><td>Línea base Fase 1</td><td><b>≥1 instancia eliminada</b> en ≥5 de 7</td><td>Abr 2027</td><td>Vicepresidencia Jurídica</td><td>Mapa de flujo antes/después</td></tr>
+          <tr><td><b>M13</b></td><td>Dimensiones del Protocolo de Calidad con meta y tablero</td><td>0</td><td><b>≥5 dimensiones</b></td><td>Jun 2027</td><td>Arquitecto de Datos / Gestores</td><td>Tablero de calidad ANIscopio</td></tr>
+          <tr><td><b>M14</b></td><td>Grupos funcionales y usuarios externos capacitados</td><td>0</td><td><b>100 %</b> de los grupos de los 7 trámites</td><td>Jun 2027</td><td>VPRE–GIT TIC</td><td>Registro de capacitación</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. CRONOGRAMA ============ -->
+<section id="cronograma">
+  <div class="wrap">
+    <h2 class="sec"><span class="n">7.</span> Cronograma de ejecución (corto plazo)</h2>
+    <div class="flow">
+      <div class="step s0"><div class="ph">Fase 0 · Preparación</div><div class="dt">17 dic 2026 – 8 ene 2027</div><div class="txt">Cierre, validación interna y <b>presentación a la Presidencia de la República (8 ene)</b></div></div>
+      <div class="step"><div class="ph">Fase 1 · Línea base</div><div class="dt">Ene 2027 (9–31)</div><div class="txt">Checklist 7/7, verificación de línea base, quick wins, Gestores del Dato → <b>Hito 2: 31 ene</b></div></div>
+      <div class="step"><div class="ph">Fase 2 · Estandarización</div><div class="dt">Feb – Mar 2027</div><div class="txt">Supresiones ante DAFP, formularios, SUIT, criterios, GOV.CO → <b>Hito 3: 31 mar</b></div></div>
+      <div class="step"><div class="ph">Fase 3 · Digital + ANIscopio</div><div class="dt">Mar – May 2027</div><div class="txt">En línea integral, X-Road/API, 9 procedimientos y 7 módulos → <b>Hito 4: 31 may</b></div></div>
+      <div class="step s4"><div class="ph">Fase 4 · Evaluación</div><div class="dt">Jun 2027</div><div class="txt">Medición de 14 indicadores e informe final → <b>Hito 5: 30 jun</b></div></div>
+    </div>
+    <div class="gantt" style="margin-top:16px">
+      <table>
+        <thead><tr><th>Actividad / Eje</th><th>Ene</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th><th>Jun</th></tr></thead>
+        <tbody>
+          <tr><td>Eje 1 – Revisión, supresión y racionalización</td><td><span class="bar b-full">●</span></td><td><span class="bar b-full">●</span></td><td><span class="bar b-full">●</span></td><td><span class="bar b-part">◐</span></td><td></td><td></td></tr>
+          <tr><td>Eje 2 – Estandarización, SUIT, GOV.CO</td><td><span class="bar b-full">●</span></td><td><span class="bar b-full">●</span></td><td><span class="bar b-full">●</span></td><td></td><td></td><td></td></tr>
+          <tr><td>Eje 3 – Digitalización e interoperabilidad</td><td></td><td><span class="bar b-full">●</span></td><td><span class="bar b-full">●</span></td><td><span class="bar b-full">●</span></td><td><span class="bar b-full">●</span></td><td><span class="bar b-part">◐</span></td></tr>
+          <tr><td>Eje 4 – ANIscopio (9 procedimientos + 7 módulos)</td><td><span class="bar b-part">◐</span></td><td><span class="bar b-full">●</span></td><td><span class="bar b-full">●</span></td><td><span class="bar b-full">●</span></td><td><span class="bar b-full">●</span></td><td><span class="bar b-part">◐</span></td></tr>
+          <tr><td>Eje 5 – Gobernanza, tablero y reportes</td><td><span class="bar b-full">●</span></td><td><span class="bar b-full">●</span></td><td><span class="bar b-full">●</span></td><td><span class="bar b-full">●</span></td><td><span class="bar b-full">●</span></td><td><span class="bar b-full">●</span></td></tr>
+          <tr><td>Reporte a la Presidencia de la República</td><td><span class="bar b-mile">★ plan</span></td><td></td><td></td><td></td><td></td><td><span class="bar b-mile">★ cierre</span></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:8px">● ejecución plena · ◐ preparación o cierre · ★ hito de reporte</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. GOBERNANZA ============ -->
+<section id="gobernanza">
+  <div class="wrap">
+    <h2 class="sec"><span class="n">8.</span> Gobernanza y responsables</h2>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Rol</th><th>Cargo / dependencia</th><th>Responsabilidad en el plan</th></tr></thead>
+        <tbody>
+          <tr><td><b>Patrocinio ejecutivo</b></td><td>Presidencia de la ANI</td><td>Respuesta personal ante la Presidencia de la República; aprobación del plan, supresiones y acuerdos de interoperabilidad</td></tr>
+          <tr><td><b>Instancia de dirección</b></td><td>Comité Directivo del Plan (Presidencia ANI; VPRE; Vicepresidencia Jurídica; VEJ; VEST; VGCON; GIT TIC)</td><td>Decisiones de alcance, desbloqueo y aprobación de metas; reuniones quincenales</td></tr>
+          <tr><td><b>Coordinación ejecutiva</b></td><td>VPRE – GIT TIC (Administrador de Datos del Marco)</td><td>Ejecución transversal, tablero de indicadores, calidad de datos, implementación en ANIscopio</td></tr>
+          <tr><td><b>Responsables de trámites</b></td><td>VEJ-GIT-Permisos (1, 2, 3) · VEST-Equipo Portuario (4, 5) · VGCON-GIT-Portuario (6) · VEJ-GIT-Férreo (7)</td><td>Racionalización, criterios, habilitación en línea y metas M1–M4, M11 y M12 de sus trámites</td></tr>
+          <tr><td><b>Apoyo jurídico</b></td><td>Vicepresidencia Jurídica</td><td>Sustento legal de supresiones y modificaciones; trámites ante el DAFP; acuerdos de interoperabilidad</td></tr>
+          <tr><td><b>Gobernanza de datos</b></td><td>Arquitecto de Datos y Gestores del Dato por dominio</td><td>Caracterización de módulos, indicadores de calidad, escalamiento por niveles de alerta</td></tr>
+          <tr><td><b>Reporte MIPG</b></td><td>Unidad de gestión y desempeño institucional</td><td>Articulación con estrategia de racionalización, Plan de Acción, PMI y FURAG/IDI</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lead" style="margin-top:20px"><b>Matriz de responsabilidad por eje</b></p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Eje</th><th>Ejecuta (R)</th><th>Aprueba (A)</th><th>Consulta (C)</th><th>Informa (I)</th></tr></thead>
+        <tbody>
+          <tr><td>Eje 1 – Racionalización</td><td>Responsables de trámite</td><td>Comité Directivo</td><td>Vicepresidencia Jurídica</td><td>Presidencia ANI</td></tr>
+          <tr><td>Eje 2 – Estandarización</td><td>GIT TIC + responsables de trámite</td><td>Comité Directivo</td><td>DAFP (modificación)</td><td>Presidencia ANI</td></tr>
+          <tr><td>Eje 3 – Digitalización</td><td>GIT TIC</td><td>Presidencia ANI</td><td>Vicepresidencia Jurídica; SNR, IGAC, MinTransporte</td><td>Comité Directivo</td></tr>
+          <tr><td>Eje 4 – ANIscopio</td><td>VPRE–GIT TIC + Gestores del Dato</td><td>VPRE (Administrador de Datos)</td><td>Áreas misionales</td><td>CIGD</td></tr>
+          <tr><td>Eje 5 – Gobernanza</td><td>Coordinación Ejecutiva</td><td>Presidencia ANI</td><td>Todas las dependencias</td><td>Presidencia de la República</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. RIESGOS ============ -->
+<section id="riesgos">
+  <div class="wrap">
+    <h2 class="sec"><span class="n">9.</span> Riesgos y mitigación</h2>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Riesgo</th><th>Prob. / Impacto</th><th>Mitigación</th></tr></thead>
+        <tbody>
+          <tr><td>Resistencia al cambio y sobrecarga de las áreas misionales</td><td><span class="pill p-pres">Alta / Media</span></td><td>Quick wins en enero; capacitación (habilitador Cultura); metas por responsable con tablero público</td></tr>
+          <tr><td>Capacidad de desarrollo de ANIscopio y competencia con el proyecto Orfeo</td><td><span class="pill p-part">Media / Alta</span></td><td>Priorizar los 7 módulos; reutilizar módulos transversales del Plan ANIscopio; ajustar alcance sin mover el Hito 4</td></tr>
+          <tr><td>Acuerdos de interoperabilidad (SNR, IGAC) pendientes a nivel directivo</td><td><span class="pill p-pres">Alta / Alta</span></td><td>Elevación al Comité Directivo en enero; negociación paralela; plan B por API puntual</td></tr>
+          <tr><td>Cambios normativos sectoriales (p. ej. Decreto 1529 de 2026)</td><td><span class="pill p-part">Media / Media</span></td><td>Revisión jurídica mensual de soporte normativo; actualización permanente del SUIT</td></tr>
+          <tr><td>Línea base de tiempos y requisitos no confiable</td><td><span class="pill p-part">Media / Media</span></td><td>Verificación documental en Fase 1 con firma de responsables antes de fijar metas relativas</td></tr>
+          <tr><td>Duplicidad de información entre ANIscopio y otros sistemas (Orfeo, GPI)</td><td><span class="pill p-part">Media / Media</span></td><td>ANIscopio como fuente única de datos de trámite; sincronización documentada en el Protocolo de Calidad</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. ENTREGABLES ============ -->
+<section id="entregables">
+  <div class="wrap">
+    <h2 class="sec"><span class="n">10.</span> Entregables y verificación</h2>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>N°</th><th>Entregable</th><th>Producto concreto</th><th>Fecha</th><th>Destinatario</th></tr></thead>
+        <tbody>
+          <tr><td>E1</td><td><b>Plan de simplificación (este documento)</b></td><td>Plan con metas, responsables y cronograma</td><td><b>8 ene 2027</b></td><td>Presidencia de la República</td></tr>
+          <tr><td>E2</td><td>Línea base verificada</td><td>Matriz de requisitos, tiempos e instancias por trámite</td><td>31 ene 2027</td><td>Comité Directivo</td></tr>
+          <tr><td>E3</td><td>Actos de supresión y modificación</td><td>Resoluciones/actos + registros SUIT actualizados</td><td>31 mar 2027</td><td>DAFP / Presidencia de la República</td></tr>
+          <tr><td>E4</td><td>Trámites 100 % en línea</td><td>7 canales digitales operando + integración GOV.CO</td><td>31 may 2027</td><td>Ciudadanía / MinTIC</td></tr>
+          <tr><td>E5</td><td>ANIscopio habilitado</td><td>9 procedimientos + 7 módulos + tablero de calidad</td><td>31 may 2027</td><td>CIGD / VPRE</td></tr>
+          <tr><td>E6</td><td>Interoperabilidad activa</td><td>≥2 acuerdos firmados y interfaces en operación</td><td>31 may 2027</td><td>Presidencia ANI</td></tr>
+          <tr><td>E7</td><td>Informe de resultados verificables</td><td>Cierre de los 14 indicadores con evidencia</td><td><b>30 jun 2027</b></td><td>Presidencia de la República</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. CONCORDANCIA ============ -->
+<section id="normativa">
+  <div class="wrap">
+    <h2 class="sec"><span class="n">11.</span> Concordancia normativa</h2>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Instrucción / directriz</th><th>Política MIPG V7</th><th>Norma aplicable</th><th>Acción en el plan</th></tr></thead>
+        <tbody>
+          <tr><td>Memorándum, instrucciones 1–3</td><td>Dimensión 3 – Simplificación (comp. 2 y 3)</td><td>Ley 962/2005; D. 019/2012; D. 2106/2019; Ley 2195/2022</td><td>Eje 1 – checklist, supresión, reducción de requisitos y tiempos</td></tr>
+          <tr><td>Memorándum, instrucción 4</td><td>Política de Gobierno Digital</td><td>Ley 2052/2020; D. 088/2022; D. 767/2022</td><td>Eje 3 – digitalización, automatización e interoperabilidad</td></tr>
+          <tr><td>Memorándum, instrucción 5</td><td>Escenario de acceso a trámites</td><td>Art. 84 C.P.; Res. MinTIC 1519, 2160 y 2893 de 2020</td><td>Eje 3 – reutilización de datos vía X-Road/API (M7)</td></tr>
+          <tr><td>Memorándum, instrucción 7</td><td>Control social y rendición de cuenta</td><td>Ley 1712/2014; Ley 1474/2011</td><td>Ejes 1 y 5 – criterios objetivos publicados (M11)</td></tr>
+          <tr><td>Memorándum, instrucción 8</td><td>Articulación MIPG – Plan de Acción</td><td>D. 1499/2017 (políticas de gestión y desempeño)</td><td>Este documento y su cronograma</td></tr>
+          <tr><td>Registro y publicidad de trámites</td><td>Componente 1 – Inscripción</td><td>Res. 455 de 2021 (arts. 9, 10, 14)</td><td>Eje 2 – SUIT y lenguaje claro (M5)</td></tr>
+          <tr><td>Trámites modelo y formularios</td><td>Componente 3 – Estandarización</td><td>Art. 5 D. 2106 de 2019</td><td>Eje 2 – formularios únicos (M6)</td></tr>
+          <tr><td>Portal único del Estado</td><td>Componente 4 – Transformación digital</td><td>Anexo 5 Res. MinTIC 2893 de 2020</td><td>Eje 2 – integración GOV.CO</td></tr>
+          <tr><td>Datos como activo institucional</td><td>Articulación con Política de Gobierno Digital</td><td>Conjunto Documental del Marco de Gobierno de Datos ANI</td><td>Eje 4 – Protocolo de Calidad y roles del Marco</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12. ANEXOS ============ -->
+<section id="anexos">
+  <div class="wrap">
+    <h2 class="sec"><span class="n">12.</span> Anexos</h2>
+
+    <details>
+      <summary>Anexo 1 – Checklist metodológico de revisión de trámite (12 preguntas · Fase 1)</summary>
+      <div class="body">
+        <p class="lead">Base: Guía Metodológica para la Racionalización de Trámites – versión 1 (Función Pública). Aplicable a los 7 trámites en los primeros 10 días hábiles de enero de 2027.</p>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>N°</th><th>Pregunta de revisión</th><th>Acción si la respuesta es NO o se detecta exceso</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>¿El trámite tiene soporte legal vigente y está registrado en el SUIT?</td><td>Formalizar inscripción/modificación ante el DAFP (Res. 455/2021)</td></tr>
+              <tr><td>2</td><td>¿Cada requisito está expresamente previsto en la norma del trámite?</td><td>Suprimir el requisito no previsto (art. 84 C.P.)</td></tr>
+              <tr><td>3</td><td>¿Se exigen documentos o información que ya reposen en entidades públicas?</td><td>Eliminar y reemplazar por interoperabilidad (X-Road/API)</td></tr>
+              <tr><td>4</td><td>¿Hay requisitos duplicados entre pasos o entre dependencias?</td><td>Consolidar en una única lista de verificación</td></tr>
+              <tr><td>5</td><td>¿Las firmas e instancias de aprobación están al mínimo indispensable?</td><td>Eliminar instancias sin valor agregado; registrar en meta M12</td></tr>
+              <tr><td>6</td><td>¿El flujo tiene pasos de ida y vuelta presencial?</td><td>Digitalizar radicación, requerimientos y notificaciones</td></tr>
+              <tr><td>7</td><td>¿Los criterios de aprobación son objetivos y están publicados?</td><td>Publicar criterios y eliminar discrecionalidad</td></tr>
+              <tr><td>8</td><td>¿El término de respuesta está definido y medible?</td><td>Definir término legal y comprometido; medir en ANIscopio</td></tr>
+              <tr><td>9</td><td>¿El trámite puede realizarse en línea de principio a fin?</td><td>Habilitar canal integral (meta M1)</td></tr>
+              <tr><td>10</td><td>¿El formulario es único y estandarizado?</td><td>Adoptar formulario único (componente 3 de la política)</td></tr>
+              <tr><td>11</td><td>¿La información del trámite alimenta ANIscopio sin doble digitación?</td><td>Conectar al módulo de trámite correspondiente</td></tr>
+              <tr><td>12</td><td>¿Se identificaron riesgos de corrupción o espacios de discrecionalidad?</td><td>Aplicar el protocolo de riesgos de corrupción en trámites y publicar controles</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Anexo 2 – Artefactos de ANIscopio por trámite (Eje 4)</summary>
+      <div class="body">
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>Trámite</th><th>Módulo / función en ANIscopio</th><th>Dimensiones de calidad (Protocolo)</th><th>Gestor del Dato propuesto</th></tr></thead>
+            <tbody>
+              <tr><td>1 – Autorización temporal vial concesionada y férrea</td><td>Bandeja de entrada, estado, notificaciones, vínculo con GCSP-P-001</td><td>Completitud, Oportunidad, Exactitud</td><td>VEJ-GIT-Permisos</td></tr>
+              <tr><td>2 – Viabilidad técnica estaciones de servicio</td><td>Bandeja de entrada, concepto estructurado, notificaciones</td><td>Completitud, Exactitud, Validez</td><td>VEJ-GIT-Permisos</td></tr>
+              <tr><td>3 – Viabilidad carga indivisible/extra dimensionada</td><td>Validación automática de dimensiones y peso, notificaciones</td><td>Exactitud, Validez, Consistencia</td><td>VEJ-GIT-Permisos</td></tr>
+              <tr><td>4 – Concesión portuaria</td><td>Estructuración de solicitud, instancias de aprobación, hitos</td><td>Completitud, Oportunidad, Consistencia</td><td>VEST-Equipo Portuario</td></tr>
+              <tr><td>5 – Concesiones para embarcaderos</td><td>Formulario único compartido con el trámite 4, hitos</td><td>Completitud, Oportunidad, Consistencia</td><td>VEST-Equipo Portuario</td></tr>
+              <tr><td>6 – Autorización temporal portuaria</td><td>Bandeja de entrada, estado, resolución, registro SIPG</td><td>Completitud, Validez</td><td>VGCON-GIT-Portuario</td></tr>
+              <tr><td>7 – Asignación de surcos ferroviarios</td><td>Mapa de surcos, validación de disponibilidad, resolución; vínculo con GCSP-P-020</td><td>Exactitud, Consistencia, Oportunidad</td><td>VEJ-GIT-Férreo</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:10px">Todos los módulos reportan al tablero institucional (alertas Normal/Alerta/Crítico) y alimentan el indicador M4 de tiempos de respuesta.</p>
+      </div>
+    </details>
+
+    <div class="note">
+      <b>Nota de cierre.</b> Este documento constituye el plan concreto exigido por la Instrucción 8 del Memorándum presidencial del 13 de diciembre de 2026. Una vez validado por la alta dirección de la ANI, será presentado a la Presidencia de la República durante la primera semana de enero de 2027, y su ejecución se regirá por las fases, metas, responsables y cronograma aquí definidos, con reporte verificable de resultados al 30 de junio de 2027.
+      <p class="quote" style="margin-top:8px">"La tramitomanía es enemiga del desarrollo… Quiero un Estado ágil, eficiente, moderno, austero y resolutivo."</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Agencia Nacional de Infraestructura · ANI</b> — Propuesta de Plan de Simplificación y Racionalización de Trámites · Versión 1.0 (diciembre de 2026)
+    <div class="small">Coordinación ejecutiva: VPRE – GIT TIC · Fundamento: MIPG V7 Dimensión 3 · Política de Gobierno Digital · Conjunto Documental del Marco de Gobierno de Datos ANI · Memorándum presidencial del 13 de diciembre de 2026 (Instrucción 8) · Trámites priorizados y procedimientos ANIscopio según inventario institucional.</div>
+  </div>
+</footer>
+
+</body>
+</html>
