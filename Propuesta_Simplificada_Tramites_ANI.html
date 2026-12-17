@@ -88,6 +88,10 @@
   .cell{display:block;border-radius:5px;height:16px;min-width:26px}
   .c-corto{background:var(--c3)} .c-med{background:var(--blue)} .c-av{background:var(--gold)}
   .star{color:var(--gold);font-weight:800;font-size:15px}
+  .meta-line{font-size:13.3px;margin-top:6px;color:var(--ink)}
+  .meta-line b{color:var(--navy)}
+  .meta-line.enab{color:var(--c4)}
+  .meta-line.enab b{color:var(--c4)}
   footer{margin-top:40px;background:var(--navy-dark);color:#cfdcee;padding:26px 0;border-top:5px solid var(--gold)}
   footer b{color:#fff}
   footer .small{font-size:12.6px;color:#9fb3cd;margin-top:8px}
@@ -107,7 +111,7 @@
     <div class="badges">
       <span class="badge">Corto plazo: enero – marzo 2027 (0–3 meses)</span>
       <span class="badge">Mediano plazo: abril – diciembre 2027 (4–12 meses)</span>
-      <span class="badge">4 objetivos · 12 pasos · 8 indicadores · horizonte 12 meses</span>
+      <span class="badge">4 objetivos · 12 pasos · 8 habilitadores · 8 indicadores · horizonte 12 meses</span>
     </div>
   </div>
 </header>
@@ -116,6 +120,7 @@
   <div class="wrap">
     <ul>
       <li><a href="#objetivos">4 Objetivos</a></li>
+      <li><a href="#habilitadores">Habilitadores</a></li>
       <li><a href="#corto">Corto plazo (pasos 1–6)</a></li>
       <li><a href="#mediano">Mediano plazo (pasos 7–12)</a></li>
       <li><a href="#cronograma">Cronograma 12 meses</a></li>
@@ -175,11 +180,35 @@
   </div>
 </section>
 
+<!-- ============ HABILITADORES ============ -->
+<section id="habilitadores">
+  <div class="wrap">
+    <h2 class="sec">Habilitadores que facilitan la implementación</h2>
+    <p class="lead">Ocho habilitadores —tecnológicos, de datos, normativos, institucionales, de recursos y culturales— que deben estar activos para que los 12 pasos se ejecuten sin fricción. La mayoría se activa en el primer trimestre de 2027.</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Habilitador</th><th>Tipo</th><th>Qué facilita</th><th>Responsable</th><th>Se activa</th><th>Pasos que habilita</th></tr></thead>
+        <tbody>
+          <tr><td><b>ANIscopio (gestor misional de información)</b></td><td><span class="pill">Tecnológico · Datos</span></td><td>Bandeja de entrada, radicación única, estados, notificaciones y tablero de tiempos de respuesta de los trámites</td><td>VPRE – GIT TIC</td><td>Ene (diseño) – jun (operación)</td><td>5, 7, 9, 10, 11, 12</td></tr>
+          <tr><td><b>Capa de interoperabilidad X-Road/API</b></td><td><span class="pill">Tecnológico</span></td><td>Canje de datos con SNR, IGAC y GPI MinTransporte: el ciudadano deja de entregar documentos en poder del Estado</td><td>GIT TIC + VPRE</td><td>Feb (1.er acuerdo) – ago</td><td>3, 6, 8</td></tr>
+          <tr><td><b>Marco normativo de trámites</b></td><td><span class="pill">Normativo</span></td><td>Respaldar supresiones y modificaciones ante el DAFP (Res. 455 de 2021) y la digitalización (Decreto 088 de 2022)</td><td>Vicepresidencia Jurídica</td><td>Ene – mar</td><td>2, 3, 4</td></tr>
+          <tr><td><b>Gobernanza: Comité Directivo y Coordinación Ejecutiva</b></td><td><span class="pill">Institucional</span></td><td>Decisiones de alcance, desbloqueo quincenal, aprobación de metas y reporte a la Presidencia de la República</td><td>Presidencia ANI + VPRE</td><td>Ene (instalación)</td><td>Todos los pasos</td></tr>
+          <tr><td><b>Gestores del Dato y Protocolo de Calidad</b></td><td><span class="pill">Datos</span></td><td>Caracterizar los módulos, medir con las 7 dimensiones de calidad y escalar alertas (Normal / Alerta / Crítico)</td><td>VPRE + áreas misionales</td><td>Ene (designación)</td><td>1, 5, 9, 10, 12</td></tr>
+          <tr><td><b>Apoyo de la alta dirección (Presidencia ANI)</b></td><td><span class="pill">Institucional</span></td><td>Convocatoria formal de Gestores del Dato, directiva para el Protocolo de Repositorios y acuerdos interinstitucionales a nivel directivo (SNR, IGAC)</td><td>Presidencia ANI</td><td>Ene</td><td>5, 8, 10</td></tr>
+          <tr><td><b>Capacidad de desarrollo y priorización</b></td><td><span class="pill">Recursos</span></td><td>Ejecutar los 7 módulos y los 9 procedimientos sin desvíos, coordinando la agenda con el proyecto Orfeo</td><td>GIT TIC</td><td>Ene (priorización)</td><td>5, 9</td></tr>
+          <tr><td><b>Gestión del cambio, comunicación y capacitación</b></td><td><span class="pill">Cultural</span></td><td>Adopción de los nuevos canales por los grupos funcionales y usuarios externos (habilitador Cultura y apropiación de la Política de Gobierno Digital)</td><td>VPRE – GIT TIC</td><td>Abr – oct</td><td>4, 11</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Tres puntos que requieren apoyo de la Presidencia ANI para activar habilitadores:</b> (1) directiva institucional que instruya a las vicepresidencias sobre depuración, cuotas y clasificación de repositorios; (2) coordinación directiva con SNR e IGAC para la interoperabilidad X-Road; (3) convocatoria formal de los Gestores del Dato a las vicepresidencias.</div>
+  </div>
+</section>
+
 <!-- ============ CORTO PLAZO ============ -->
 <section id="corto">
   <div class="wrap">
     <h2 class="sec">Pasos a corto plazo — enero a marzo de 2027</h2>
-    <p class="lead">Seis pasos encadenados para dejar sentada la base: diagnóstico verificado, primeras supresiones, trámites publicados y arranque de ANIscopio.</p>
+    <p class="lead">Seis pasos encadenados para dejar sentada la base —cada uno con sus actividades clave y el habilitador que lo soporta—: diagnóstico verificado, primeras supresiones, trámites publicados y arranque de ANIscopio.</p>
     <div class="phase t-corto">
       <div class="phase-head"><span class="tag">CORTO PLAZO</span><span class="range">0 – 3 meses · enero – marzo 2027</span><hr></div>
       <ol class="steps">
@@ -189,6 +218,8 @@
           <h4>Paso 1 · Revisar los 7 trámites y fijar la línea base</h4>
           <p>Aplicar el checklist de 12 preguntas a los 7 trámites en 10 días hábiles: contar requisitos, documentos, firmas, instancias y días de respuesta. Clasificar cada elemento en <b>suprimir / mantener / digitalizar</b>.</p>
           <div class="who"><b>Responsable:</b> VEJ-GIT-Permisos (trámites 1–3) · VEST-Equipo Portuario (4–5) · VGCON-GIT-Portuario (6) · VEJ-GIT-Férreo (7) · <b>Cierre:</b> 31 de enero</div>
+          <div class="meta-line"><b>Actividades clave:</b> a) socializar el checklist y asignar un revisor por trámite · b) auditar requisitos, documentos, firmas, instancias y tiempos con evidencia · c) clasificar en suprimir / mantener / digitalizar y firmar la línea base</div>
+          <div class="meta-line enab"><b>Habilitador:</b> Gestores del Dato y roles del Marco de Gobierno de Datos · Protocolo de Calidad para la medición inicial</div>
         </li>
         <li>
           <span class="when">Enero – febrero</span>
@@ -196,6 +227,8 @@
           <h4>Paso 2 · Suprimir lo redundante y publicar criterios objetivos</h4>
           <p>Eliminar requisitos sin soporte legal, documentos duplicados, firmas e instancias innecesarias; dejar todo trámite sin espacios de discrecionalidad publicando sus criterios de aprobación. Actos administrativos motivados ante el DAFP (Res. 455 de 2021).</p>
           <div class="who"><b>Responsable:</b> Vicepresidencia Jurídica con los responsables de trámite · <b>Meta:</b> ≥30 % de requisitos suprimidos</div>
+          <div class="meta-line"><b>Actividades clave:</b> a) elaborar los actos administrativos motivados de supresión · b) tramitar el ajuste ante el DAFP (Res. 455 de 2021) · c) publicar criterios objetivos y mapas de flujo simplificados</div>
+          <div class="meta-line enab"><b>Habilitador:</b> Vicepresidencia Jurídica y marco antitrámites (Ley 962 de 2005, Decreto 2106 de 2019)</div>
         </li>
         <li>
           <span class="when">Febrero</span>
@@ -203,6 +236,8 @@
           <h4>Paso 3 · Estandarizar y publicar los 7 trámites</h4>
           <p>Actualizar los 7 trámites en el <b>SUIT</b> con lenguaje claro, adoptar <b>formularios únicos</b> e integrar la información al portal <b>GOV.CO</b> y a la sede electrónica de la ANI (requisitos, costos y términos a la vista del ciudadano).</p>
           <div class="who"><b>Responsable:</b> GIT TIC con la Coordinación Ejecutiva (VPRE) · <b>Meta:</b> 7/7 en SUIT con formulario único</div>
+          <div class="meta-line"><b>Actividades clave:</b> a) actualizar los 7 registros del SUIT con lenguaje claro · b) adoptar un formulario único por trámite · c) publicar en GOV.CO y en la sede electrónica de la ANI</div>
+          <div class="meta-line enab"><b>Habilitador:</b> estándares MinTIC (Res. 1519 y 2893 de 2020) y equipo GIT TIC</div>
         </li>
         <li>
           <span class="when">Febrero – marzo</span>
@@ -210,6 +245,8 @@
           <h4>Paso 4 · Poner los 7 trámites en línea</h4>
           <p>Completar la digitalización de los 4 trámites presenciales y del parcial: radicación con número único, pago, seguimiento de estado y notificación electrónica, sin copias físicas (Decreto 088 de 2022). Formalizar en el SIPG los 2 trámites que carecen de código.</p>
           <div class="who"><b>Responsable:</b> GIT TIC con los responsables de trámite · <b>Meta:</b> 5/7 → 7/7 con canal en línea (avance)</div>
+          <div class="meta-line"><b>Actividades clave:</b> a) especificar radicación electrónica con número único y acuse · b) implementar seguimiento de estado y notificación automática · c) formalizar en el SIPG los 2 trámites sin código · d) eliminar copias físicas</div>
+          <div class="meta-line enab"><b>Habilitador:</b> Decreto 088 de 2022, módulos transversales de ANIscopio y firma electrónica</div>
         </li>
         <li>
           <span class="when">Enero – marzo</span>
@@ -217,6 +254,8 @@
           <h4>Paso 5 · Arrancar ANIscopio con los trámites</h4>
           <p>Diseñar los <b>7 módulos de trámite</b> (bandeja, radicación, estado, notificación, consulta y evidencia) y arrancar la implementación de los <b>9 procedimientos priorizados</b>, empezando por los vinculados a los trámites (GCSP-P-001, P-038, P-039). Designar los Gestores del Dato.</p>
           <div class="who"><b>Responsable:</b> VPRE – GIT TIC · <b>Meta:</b> 7 módulos diseñados · 3 de 9 procedimientos en marcha</div>
+          <div class="meta-line"><b>Actividades clave:</b> a) especificar los 7 módulos con las áreas misionales · b) arrancar los 9 procedimientos priorizados por GCSP-P-001, P-038 y P-039 · c) designar los Gestores del Dato y el calendario de despliegue</div>
+          <div class="meta-line enab"><b>Habilitador:</b> Plan ANIscopio v1.0 y Documento Maestro · capacidad de desarrollo priorizada (evitar la competencia con Orfeo)</div>
         </li>
         <li>
           <span class="when">Febrero – marzo</span>
@@ -224,6 +263,8 @@
           <h4>Paso 6 · Primer acuerdo de interoperabilidad</h4>
           <p>Firmar el primer acuerdo de intercambio de datos (SNR o IGAC) sobre la capa X-Road/API para reutilizar razón social, matrícula y catastro: el ciudadano deja de entregar documentos que el Estado ya posee (meta ≥80 % de esos documentos eliminados).</p>
           <div class="who"><b>Responsable:</b> VPRE + Vicepresidencia Jurídica · <b>Meta:</b> ≥1 acuerdo firmado y operando</div>
+          <div class="meta-line"><b>Actividades clave:</b> a) definir el canje mínimo de datos (razón social, matrícula, catastro) · b) negociar el acuerdo con SNR o IGAC · c) construir la primera API y probar la reutilización en un trámite real</div>
+          <div class="meta-line enab"><b>Habilitador:</b> capa X-Road/API con servidores aprovisionados y certificación con AND en curso (entregable E3 del Marco de Gobierno de Datos)</div>
         </li>
       </ol>
     </div>
@@ -234,7 +275,7 @@
 <section id="mediano">
   <div class="wrap">
     <h2 class="sec">Pasos a mediano plazo — abril a diciembre de 2027</h2>
-    <p class="lead">Seis pasos para completar la transformación: los 7 trámites 100 % digitales, interoperabilidad plena, ANIscopio implementado y usado, y resultados medidos.</p>
+    <p class="lead">Seis pasos para completar la transformación —con actividades clave, habilitadores y entregables verificables—: los 7 trámites 100 % digitales, interoperabilidad plena, ANIscopio implementado y usado, y resultados medidos.</p>
     <div class="phase t-mediano">
       <div class="phase-head"><span class="tag">MEDIANO PLAZO</span><span class="range">4 – 12 meses · abril – diciembre 2027</span><hr></div>
       <ol class="steps" start="7">
@@ -244,6 +285,8 @@
           <h4>Paso 7 · Completar los 7 trámites en línea integral</h4>
           <p>Cerrar la migración de los 4 trámites restantes a 100 % en línea con <b>validaciones automáticas</b> (dimensiones y peso en el trámite 3; disponibilidad de surcos en el trámite 7) y publicar todos los criterios objetivos.</p>
           <div class="who"><b>Responsable:</b> responsables de trámite + GIT TIC · <b>Meta:</b> 7/7 en línea · criterios 7/7 publicados</div>
+          <div class="meta-line"><b>Actividades clave:</b> a) cerrar la migración de los 4 trámites restantes a 100 % en línea · b) habilitar validaciones automáticas (dimensiones y peso; disponibilidad de surcos) · c) publicar términos de respuesta y criterios en los 7 trámites</div>
+          <div class="meta-line enab"><b>Habilitador:</b> reglas de negocio automatizadas en ANIscopio y estándares de servicios ciudadanos digitales del MinTIC</div>
         </li>
         <li>
           <span class="when">Mayo – julio</span>
@@ -251,6 +294,8 @@
           <h4>Paso 8 · Interoperabilidad plena</h4>
           <p>Firmar y operar <b>≥2 acuerdos</b> de intercambio de datos (SNR, IGAC) más la conexión con el <b>GPI MinTransporte</b>; automatizar la obtención de datos de otras entidades en todos los trámites aplicables.</p>
           <div class="who"><b>Responsable:</b> VPRE – GIT TIC · <b>Meta:</b> ≥2 acuerdos + GPI operativo</div>
+          <div class="meta-line"><b>Actividades clave:</b> a) firmar ≥2 acuerdos de interoperabilidad (SNR, IGAC) · b) conectar el reporte con el GPI MinTransporte · c) automatizar la obtención de datos en todos los trámites aplicables</div>
+          <div class="meta-line enab"><b>Habilitador:</b> acuerdos directivos con apoyo de la Presidencia ANI · capa X-Road en operación</div>
         </li>
         <li>
           <span class="when">Abril – agosto</span>
@@ -258,6 +303,8 @@
           <h4>Paso 9 · Implementar ANIscopio por completo</h4>
           <p>Terminar los <b>9 procedimientos priorizados</b> y los <b>7 módulos de trámite</b> en ANIscopio, con caracterización de calidad (Protocolo de Calidad) y Gestor del Dato por dominio; articularlos con el seguimiento de concesiones de los 5 modos de transporte.</p>
           <div class="who"><b>Responsable:</b> VPRE – GIT TIC + Gestores del Dato · <b>Meta:</b> 9/9 procedimientos · 7/7 módulos</div>
+          <div class="meta-line"><b>Actividades clave:</b> a) terminar 9/9 procedimientos y 7/7 módulos · b) aplicar el Protocolo de Calidad con tablero y niveles de alerta · c) integrar el seguimiento de concesiones de los 5 modos de transporte</div>
+          <div class="meta-line enab"><b>Habilitador:</b> Gestores del Dato por dominio y equipo de desarrollo con priorización acordada</div>
         </li>
         <li>
           <span class="when">Junio – septiembre</span>
@@ -265,6 +312,8 @@
           <h4>Paso 10 · Unificar el flujo de información</h4>
           <p>Declarar a <b>ANIscopio como fuente única</b> de la información de trámites (sin doble digitación con otros sistemas), activar el <b>tablero</b> de tiempos de respuesta y estados, y publicar el estado de avance de cada solicitud para el ciudadano.</p>
           <div class="who"><b>Responsable:</b> VPRE – GIT TIC · <b>Meta:</b> 1 fuente única + tablero operando</div>
+          <div class="meta-line"><b>Actividades clave:</b> a) decretar ANIscopio como fuente única y documentar las reglas de sincronización · b) activar el tablero de tiempos y estados · c) habilitar la consulta pública del estado de las solicitudes</div>
+          <div class="meta-line enab"><b>Habilitador:</b> Protocolo de Calidad y Protocolo de Organización de Repositorios (evidencia clasificada)</div>
         </li>
         <li>
           <span class="when">Septiembre – octubre</span>
@@ -272,6 +321,8 @@
           <h4>Paso 11 · Aumentar el uso de ANIscopio: capacitación</h4>
           <p>Capacitar al <b>100 % de los grupos funcionales</b> y usuarios externos de los 7 trámites en el uso del sistema y de los nuevos canales digitales (habilitador Cultura y apropiación de la Política de Gobierno Digital); medir la adopción por número de usuarios activos y trámites radicados en línea.</p>
           <div class="who"><b>Responsable:</b> VPRE – GIT TIC · <b>Meta:</b> 100 % de grupos capacitados</div>
+          <div class="meta-line"><b>Actividades clave:</b> a) ejecutar el plan de comunicación y gestión del cambio · b) capacitar al 100 % de los grupos funcionales y usuarios externos · c) medir la adopción: usuarios activos y % de trámites radicados en línea</div>
+          <div class="meta-line enab"><b>Habilitador:</b> habilitador «Cultura y apropiación» de la Política de Gobierno Digital</div>
         </li>
         <li>
           <span class="when">Junio (avance) · Noviembre – diciembre (cierre)</span>
@@ -279,6 +330,8 @@
           <h4>Paso 12 · Medir, ajustar y rendir cuentas</h4>
           <p>Medir los 8 indicadores con evidencia, corregir desvíos y presentar <b>informe de avance en junio</b>, la <b>revisión intermedia en septiembre</b> y el <b>informe final de resultados verificables en diciembre de 2027</b> a la Presidencia de la República, junto con la actualización de la estrategia anual de racionalización (FURAG/IDI).</p>
           <div class="who"><b>Responsable:</b> Presidencia ANI (patrocinio) + Coordinación Ejecutiva · <b>Meta:</b> 8/8 indicadores cerrados</div>
+          <div class="meta-line"><b>Actividades clave:</b> a) medir los 8 indicadores con evidencia · b) informe de avance en junio · c) revisión intermedia en septiembre y ajustes · d) informe final en diciembre y actualización del FURAG/IDI</div>
+          <div class="meta-line enab"><b>Habilitador:</b> tablero de indicadores y Comité Directivo con seguimiento quincenal</div>
         </li>
       </ol>
     </div>
@@ -289,11 +342,11 @@
 <section id="cronograma">
   <div class="wrap">
     <h2 class="sec">Cronograma 2027 — los 12 meses del año</h2>
-    <p class="lead">Los 12 pasos distribuidos de enero a diciembre de 2027: el corto plazo (verde) sienta la base en el primer trimestre y el mediano plazo (azul) completa la transformación hasta el cierre del año.</p>
+    <p class="lead">Los 12 pasos distribuidos de enero a diciembre de 2027, con la fila superior de <b>habilitadores</b> activos durante todo el año: el corto plazo (verde) sienta la base en el primer trimestre y el mediano plazo (azul) completa la transformación hasta el cierre del año.</p>
     <div class="gantt">
       <table>
         <thead><tr><th>Paso</th><th>Ene</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dic</th></tr></thead>
-        <tbody><tr><td>1 · Revisión y línea base</td><td><span class="cell c-corto"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2 · Supresiones y criterios</td><td><span class="cell c-corto"></span></td><td><span class="cell c-corto"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>3 · SUIT, formularios y GOV.CO</td><td></td><td><span class="cell c-corto"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>4 · Trámites en línea (inicio)</td><td></td><td><span class="cell c-corto"></span></td><td><span class="cell c-corto"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>5 · Arranque de ANIscopio</td><td><span class="cell c-corto"></span></td><td><span class="cell c-corto"></span></td><td><span class="cell c-corto"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>6 · Primer acuerdo de interoperabilidad</td><td></td><td><span class="cell c-corto"></span></td><td><span class="cell c-corto"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>7 · 7/7 en línea integral</td><td></td><td></td><td></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>8 · Interoperabilidad plena</td><td></td><td></td><td></td><td></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>9 · ANIscopio completo (9/9 + 7 módulos)</td><td></td><td></td><td></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td></td><td></td><td></td><td></td></tr><tr><td>10 · Fuente única y tablero</td><td></td><td></td><td></td><td></td><td></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td></td><td></td><td></td></tr><tr><td>11 · Capacitación y adopción</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td></td><td></td></tr><tr><td>12 · Medición y rendición de cuentas</td><td></td><td></td><td></td><td></td><td></td><td><span class="cell c-av"></span></td><td></td><td></td><td></td><td></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td></tr><tr><td>★ Reportes a la Presidencia de la República</td><td><span class="star">★</span></td><td></td><td></td><td></td><td></td><td><span class="star">★</span></td><td></td><td></td><td></td><td></td><td></td><td><span class="star">★</span></td></tr></tbody>
+        <tbody><tr><td>Habilitadores (gobernanza · datos · interoperabilidad · cambio)</td><td><span class="cell c-corto"></span></td><td><span class="cell c-corto"></span></td><td><span class="cell c-corto"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td></tr><tr><td>1 · Revisión y línea base</td><td><span class="cell c-corto"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2 · Supresiones y criterios</td><td><span class="cell c-corto"></span></td><td><span class="cell c-corto"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>3 · SUIT, formularios y GOV.CO</td><td></td><td><span class="cell c-corto"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>4 · Trámites en línea (inicio)</td><td></td><td><span class="cell c-corto"></span></td><td><span class="cell c-corto"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>5 · Arranque de ANIscopio</td><td><span class="cell c-corto"></span></td><td><span class="cell c-corto"></span></td><td><span class="cell c-corto"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>6 · Primer acuerdo de interoperabilidad</td><td></td><td><span class="cell c-corto"></span></td><td><span class="cell c-corto"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>7 · 7/7 en línea integral</td><td></td><td></td><td></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>8 · Interoperabilidad plena</td><td></td><td></td><td></td><td></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>9 · ANIscopio completo (9/9 + 7 módulos)</td><td></td><td></td><td></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td></td><td></td><td></td><td></td></tr><tr><td>10 · Fuente única y tablero</td><td></td><td></td><td></td><td></td><td></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td></td><td></td><td></td></tr><tr><td>11 · Capacitación y adopción</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td></td><td></td></tr><tr><td>12 · Medición y rendición de cuentas</td><td></td><td></td><td></td><td></td><td></td><td><span class="cell c-av"></span></td><td></td><td></td><td></td><td></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td></tr><tr><td>★ Reportes a la Presidencia de la República</td><td><span class="star">★</span></td><td></td><td></td><td></td><td></td><td><span class="star">★</span></td><td></td><td></td><td></td><td></td><td></td><td><span class="star">★</span></td></tr></tbody>
       </table>
       <p style="font-size:12.5px;color:var(--muted);margin-top:8px"><span class="cell c-corto" style="display:inline-block;width:26px;vertical-align:-3px"></span> corto plazo (enero–marzo) &nbsp;·&nbsp; <span class="cell c-med" style="display:inline-block;width:26px;vertical-align:-3px"></span> mediano plazo (abril–diciembre) &nbsp;·&nbsp; <span class="cell c-av" style="display:inline-block;width:26px;vertical-align:-3px"></span> informe de avance &nbsp;·&nbsp; <span class="star">★</span> hito de reporte a la Presidencia de la República</p>
     </div>
@@ -336,7 +389,7 @@
       </table>
     </div>
 
-    <div class="note" style="margin-top:16px"><b>Hitos de control:</b> <b>31 ene</b> línea base verificada · <b>31 mar</b> supresiones, SUIT y primeros trámites en línea (cierre del corto plazo) · <b>30 jun</b> informe de avance a la Presidencia de la República · <b>30 sep</b> revisión intermedia de indicadores · <b>31 dic</b> informe final de resultados verificables (cierre del mediano plazo).</div>
+    <div class="note" style="margin-top:16px"><b>Hitos de control:</b> <b>15 ene</b> Comité Directivo instalado y Gestores del Dato designados · <b>31 ene</b> línea base verificada · <b>31 mar</b> supresiones, SUIT y primeros trámites en línea (cierre del corto plazo) · <b>30 jun</b> informe de avance a la Presidencia de la República · <b>30 sep</b> revisión intermedia de indicadores · <b>31 dic</b> informe final de resultados verificables (cierre del mediano plazo).</div>
   </div>
 </section>
 
