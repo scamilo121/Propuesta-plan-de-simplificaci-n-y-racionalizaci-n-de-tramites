@@ -79,6 +79,15 @@
   .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11.6px;font-weight:700;white-space:nowrap;background:#e7edf7;color:var(--blue)}
   .pill.ok{background:#d9f2e3;color:var(--ok)} .pill.gold{background:#fdf0cd;color:var(--warn)}
   .note{background:#fff8e6;border:1px solid #f0dfa8;border-left:5px solid var(--gold);border-radius:10px;padding:14px 16px;font-size:14.3px;margin-top:14px}
+  .gantt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto}
+  .gantt table{min-width:880px;font-size:12.6px}
+  .gantt th{background:var(--blue);text-align:center;padding:7px 4px;font-size:12.5px}
+  .gantt th:first-child{text-align:left;width:32%}
+  .gantt td{border:1px solid var(--line);text-align:center;height:30px;padding:3px 4px}
+  .gantt td:first-child{text-align:left;font-weight:600;background:#f7faff;font-size:12.6px}
+  .cell{display:block;border-radius:5px;height:16px;min-width:26px}
+  .c-corto{background:var(--c3)} .c-med{background:var(--blue)} .c-av{background:var(--gold)}
+  .star{color:var(--gold);font-weight:800;font-size:15px}
   footer{margin-top:40px;background:var(--navy-dark);color:#cfdcee;padding:26px 0;border-top:5px solid var(--gold)}
   footer b{color:#fff}
   footer .small{font-size:12.6px;color:#9fb3cd;margin-top:8px}
@@ -97,8 +106,8 @@
     </div>
     <div class="badges">
       <span class="badge">Corto plazo: enero – marzo 2027 (0–3 meses)</span>
-      <span class="badge">Mediano plazo: abril – septiembre 2027 (4–9 meses)</span>
-      <span class="badge">4 objetivos · 12 pasos · 8 indicadores</span>
+      <span class="badge">Mediano plazo: abril – diciembre 2027 (4–12 meses)</span>
+      <span class="badge">4 objetivos · 12 pasos · 8 indicadores · horizonte 12 meses</span>
     </div>
   </div>
 </header>
@@ -109,6 +118,7 @@
       <li><a href="#objetivos">4 Objetivos</a></li>
       <li><a href="#corto">Corto plazo (pasos 1–6)</a></li>
       <li><a href="#mediano">Mediano plazo (pasos 7–12)</a></li>
+      <li><a href="#cronograma">Cronograma 12 meses</a></li>
       <li><a href="#resumen">Tabla resumen</a></li>
       <li><a href="#indicadores">Indicadores</a></li>
       <li><a href="#gobernanza">Responsables</a></li>
@@ -223,10 +233,10 @@
 <!-- ============ MEDIANO PLAZO ============ -->
 <section id="mediano">
   <div class="wrap">
-    <h2 class="sec">Pasos a mediano plazo — abril a septiembre de 2027</h2>
+    <h2 class="sec">Pasos a mediano plazo — abril a diciembre de 2027</h2>
     <p class="lead">Seis pasos para completar la transformación: los 7 trámites 100 % digitales, interoperabilidad plena, ANIscopio implementado y usado, y resultados medidos.</p>
     <div class="phase t-mediano">
-      <div class="phase-head"><span class="tag">MEDIANO PLAZO</span><span class="range">4 – 9 meses · abril – septiembre 2027</span><hr></div>
+      <div class="phase-head"><span class="tag">MEDIANO PLAZO</span><span class="range">4 – 12 meses · abril – diciembre 2027</span><hr></div>
       <ol class="steps" start="7">
         <li>
           <span class="when">Abril – mayo</span>
@@ -236,41 +246,56 @@
           <div class="who"><b>Responsable:</b> responsables de trámite + GIT TIC · <b>Meta:</b> 7/7 en línea · criterios 7/7 publicados</div>
         </li>
         <li>
-          <span class="when">Abril – junio</span>
+          <span class="when">Mayo – julio</span>
           <span class="track tr3">Objetivo 3</span>
           <h4>Paso 8 · Interoperabilidad plena</h4>
           <p>Firmar y operar <b>≥2 acuerdos</b> de intercambio de datos (SNR, IGAC) más la conexión con el <b>GPI MinTransporte</b>; automatizar la obtención de datos de otras entidades en todos los trámites aplicables.</p>
           <div class="who"><b>Responsable:</b> VPRE – GIT TIC · <b>Meta:</b> ≥2 acuerdos + GPI operativo</div>
         </li>
         <li>
-          <span class="when">Abril – junio</span>
+          <span class="when">Abril – agosto</span>
           <span class="track tr4">Objetivo 4</span>
           <h4>Paso 9 · Implementar ANIscopio por completo</h4>
           <p>Terminar los <b>9 procedimientos priorizados</b> y los <b>7 módulos de trámite</b> en ANIscopio, con caracterización de calidad (Protocolo de Calidad) y Gestor del Dato por dominio; articularlos con el seguimiento de concesiones de los 5 modos de transporte.</p>
           <div class="who"><b>Responsable:</b> VPRE – GIT TIC + Gestores del Dato · <b>Meta:</b> 9/9 procedimientos · 7/7 módulos</div>
         </li>
         <li>
-          <span class="when">Mayo – julio</span>
+          <span class="when">Junio – septiembre</span>
           <span class="track tr3">Objetivo 3</span><span class="track tr4">Objetivo 4</span>
           <h4>Paso 10 · Unificar el flujo de información</h4>
           <p>Declarar a <b>ANIscopio como fuente única</b> de la información de trámites (sin doble digitación con otros sistemas), activar el <b>tablero</b> de tiempos de respuesta y estados, y publicar el estado de avance de cada solicitud para el ciudadano.</p>
           <div class="who"><b>Responsable:</b> VPRE – GIT TIC · <b>Meta:</b> 1 fuente única + tablero operando</div>
         </li>
         <li>
-          <span class="when">Agosto</span>
+          <span class="when">Septiembre – octubre</span>
           <span class="track tr4">Objetivo 4</span>
           <h4>Paso 11 · Aumentar el uso de ANIscopio: capacitación</h4>
           <p>Capacitar al <b>100 % de los grupos funcionales</b> y usuarios externos de los 7 trámites en el uso del sistema y de los nuevos canales digitales (habilitador Cultura y apropiación de la Política de Gobierno Digital); medir la adopción por número de usuarios activos y trámites radicados en línea.</p>
           <div class="who"><b>Responsable:</b> VPRE – GIT TIC · <b>Meta:</b> 100 % de grupos capacitados</div>
         </li>
         <li>
-          <span class="when">Junio (avance) · Septiembre (cierre)</span>
+          <span class="when">Junio (avance) · Noviembre – diciembre (cierre)</span>
           <span class="track tr1">Objetivo 1</span><span class="track tr2">Objetivo 2</span><span class="track tr3">Objetivo 3</span><span class="track tr4">Objetivo 4</span>
           <h4>Paso 12 · Medir, ajustar y rendir cuentas</h4>
-          <p>Medir los 8 indicadores con evidencia, corregir desvíos y presentar <b>informe de avance en junio</b> y el <b>informe final de resultados verificables en septiembre de 2027</b> a la Presidencia de la República, junto con la actualización de la estrategia anual de racionalización (FURAG/IDI).</p>
+          <p>Medir los 8 indicadores con evidencia, corregir desvíos y presentar <b>informe de avance en junio</b>, la <b>revisión intermedia en septiembre</b> y el <b>informe final de resultados verificables en diciembre de 2027</b> a la Presidencia de la República, junto con la actualización de la estrategia anual de racionalización (FURAG/IDI).</p>
           <div class="who"><b>Responsable:</b> Presidencia ANI (patrocinio) + Coordinación Ejecutiva · <b>Meta:</b> 8/8 indicadores cerrados</div>
         </li>
       </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CRONOGRAMA 12 MESES ============ -->
+<section id="cronograma">
+  <div class="wrap">
+    <h2 class="sec">Cronograma 2027 — los 12 meses del año</h2>
+    <p class="lead">Los 12 pasos distribuidos de enero a diciembre de 2027: el corto plazo (verde) sienta la base en el primer trimestre y el mediano plazo (azul) completa la transformación hasta el cierre del año.</p>
+    <div class="gantt">
+      <table>
+        <thead><tr><th>Paso</th><th>Ene</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dic</th></tr></thead>
+        <tbody><tr><td>1 · Revisión y línea base</td><td><span class="cell c-corto"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2 · Supresiones y criterios</td><td><span class="cell c-corto"></span></td><td><span class="cell c-corto"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>3 · SUIT, formularios y GOV.CO</td><td></td><td><span class="cell c-corto"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>4 · Trámites en línea (inicio)</td><td></td><td><span class="cell c-corto"></span></td><td><span class="cell c-corto"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>5 · Arranque de ANIscopio</td><td><span class="cell c-corto"></span></td><td><span class="cell c-corto"></span></td><td><span class="cell c-corto"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>6 · Primer acuerdo de interoperabilidad</td><td></td><td><span class="cell c-corto"></span></td><td><span class="cell c-corto"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>7 · 7/7 en línea integral</td><td></td><td></td><td></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>8 · Interoperabilidad plena</td><td></td><td></td><td></td><td></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>9 · ANIscopio completo (9/9 + 7 módulos)</td><td></td><td></td><td></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td></td><td></td><td></td><td></td></tr><tr><td>10 · Fuente única y tablero</td><td></td><td></td><td></td><td></td><td></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td></td><td></td><td></td></tr><tr><td>11 · Capacitación y adopción</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td><td></td><td></td></tr><tr><td>12 · Medición y rendición de cuentas</td><td></td><td></td><td></td><td></td><td></td><td><span class="cell c-av"></span></td><td></td><td></td><td></td><td></td><td><span class="cell c-med"></span></td><td><span class="cell c-med"></span></td></tr><tr><td>★ Reportes a la Presidencia de la República</td><td><span class="star">★</span></td><td></td><td></td><td></td><td></td><td><span class="star">★</span></td><td></td><td></td><td></td><td></td><td></td><td><span class="star">★</span></td></tr></tbody>
+      </table>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:8px"><span class="cell c-corto" style="display:inline-block;width:26px;vertical-align:-3px"></span> corto plazo (enero–marzo) &nbsp;·&nbsp; <span class="cell c-med" style="display:inline-block;width:26px;vertical-align:-3px"></span> mediano plazo (abril–diciembre) &nbsp;·&nbsp; <span class="cell c-av" style="display:inline-block;width:26px;vertical-align:-3px"></span> informe de avance &nbsp;·&nbsp; <span class="star">★</span> hito de reporte a la Presidencia de la República</p>
     </div>
   </div>
 </section>
@@ -281,7 +306,7 @@
     <h2 class="sec">Tabla resumen: objetivo → corto plazo → mediano plazo → meta</h2>
     <div class="tblwrap">
       <table>
-        <thead><tr><th>#</th><th>Objetivo</th><th>Corto plazo (ene–mar)</th><th>Mediano plazo (abr–sep)</th><th>Meta final</th></tr></thead>
+        <thead><tr><th>#</th><th>Objetivo</th><th>Corto plazo (ene–mar)</th><th>Mediano plazo (abr–dic)</th><th>Meta final</th></tr></thead>
         <tbody>
           <tr>
             <td><b>1</b></td><td><b>Simplificar los 7 trámites</b></td>
@@ -311,7 +336,7 @@
       </table>
     </div>
 
-    <div class="note" style="margin-top:16px"><b>Hitos de control:</b> <b>31 ene</b> línea base verificada · <b>31 mar</b> supresiones, SUIT y primeros trámites en línea (cierre del corto plazo) · <b>30 jun</b> informe de avance a la Presidencia de la República · <b>30 sep</b> informe final de resultados verificables (cierre del mediano plazo).</div>
+    <div class="note" style="margin-top:16px"><b>Hitos de control:</b> <b>31 ene</b> línea base verificada · <b>31 mar</b> supresiones, SUIT y primeros trámites en línea (cierre del corto plazo) · <b>30 jun</b> informe de avance a la Presidencia de la República · <b>30 sep</b> revisión intermedia de indicadores · <b>31 dic</b> informe final de resultados verificables (cierre del mediano plazo).</div>
   </div>
 </section>
 
@@ -319,19 +344,19 @@
 <section id="indicadores">
   <div class="wrap">
     <h2 class="sec">Los 8 indicadores de la meta</h2>
-    <p class="lead">Medidos con evidencia de ANIscopio y del SUIT; reportados en junio (avance) y septiembre (cierre) de 2027.</p>
+    <p class="lead">Medidos con evidencia de ANIscopio y del SUIT; reportados en junio (avance) y diciembre (cierre) de 2027.</p>
     <div class="tblwrap">
       <table>
         <thead><tr><th>ID</th><th>Indicador</th><th>Línea base</th><th>Meta</th><th>Cierre</th></tr></thead>
         <tbody>
-          <tr><td><b>I1</b></td><td>Trámites simplificados y con canal 100 % digital integral</td><td>2/7</td><td><b>7/7</b></td><td>Sep 2027</td></tr>
+          <tr><td><b>I1</b></td><td>Trámites simplificados y con canal 100 % digital integral</td><td>2/7</td><td><b>7/7</b></td><td>Dic 2027</td></tr>
           <tr><td><b>I2</b></td><td>Requisitos, documentos e instancias redundantes suprimidos</td><td>0</td><td><b>≥30 %</b> del inventario</td><td>Mar 2027</td></tr>
-          <tr><td><b>I3</b></td><td>Tiempo total de respuesta por trámite</td><td>Línea base verificada</td><td><b>≤50 %</b> del tiempo base (7/7)</td><td>Sep 2027</td></tr>
+          <tr><td><b>I3</b></td><td>Tiempo total de respuesta por trámite</td><td>Línea base verificada</td><td><b>≤50 %</b> del tiempo base (7/7)</td><td>Dic 2027</td></tr>
           <tr><td><b>I4</b></td><td>Trámites en SUIT con lenguaje claro y formulario único</td><td>0/7</td><td><b>7/7</b></td><td>Mar 2027</td></tr>
           <tr><td><b>I5</b></td><td>Documentos exigidos que ya reposen en el Estado, eliminados</td><td>0</td><td><b>≥80 %</b></td><td>Jun 2027</td></tr>
-          <tr><td><b>I6</b></td><td>Acuerdos de interoperabilidad firmados y en operación</td><td>0</td><td><b>≥2</b> + GPI MinTransporte</td><td>Jun 2027</td></tr>
-          <tr><td><b>I7</b></td><td>Procedimientos priorizados y módulos de trámite en ANIscopio</td><td>0/9 y 0/7</td><td><b>9/9 y 7/7</b></td><td>Jun 2027</td></tr>
-          <tr><td><b>I8</b></td><td>Grupos funcionales y usuarios capacitados (uso de ANIscopio)</td><td>0 %</td><td><b>100 %</b></td><td>Ago 2027</td></tr>
+          <tr><td><b>I6</b></td><td>Acuerdos de interoperabilidad firmados y en operación</td><td>0</td><td><b>≥2</b> + GPI MinTransporte</td><td>Ago 2027</td></tr>
+          <tr><td><b>I7</b></td><td>Procedimientos priorizados y módulos de trámite en ANIscopio</td><td>0/9 y 0/7</td><td><b>9/9 y 7/7</b></td><td>Sep 2027</td></tr>
+          <tr><td><b>I8</b></td><td>Grupos funcionales y usuarios capacitados (uso de ANIscopio)</td><td>0 %</td><td><b>100 %</b></td><td>Oct 2027</td></tr>
         </tbody>
       </table>
     </div>
@@ -361,7 +386,8 @@
           <li><b>Comité Directivo</b> con reunión quincenal de 30 minutos solo para desbloqueo.</li>
           <li><b>Tablero único</b> con los 8 indicadores (datos de ANIscopio y SUIT).</li>
           <li><b>Reporte de avance</b> a la Presidencia de la República: junio de 2027.</li>
-          <li><b>Informe final</b> de resultados verificables: septiembre de 2027.</li>
+          <li><b>Revisión intermedia</b> de indicadores: septiembre de 2027.</li>
+          <li><b>Informe final</b> de resultados verificables: diciembre de 2027.</li>
           <li>Cada paso tiene <b>responsable, fecha y meta</b>; sin reuniones improductivas ni diagnósticos interminables.</li>
         </ul>
       </div>
@@ -373,7 +399,7 @@
 <footer>
   <div class="wrap">
     <b>Agencia Nacional de Infraestructura · ANI</b> — Plan Simplificado de Simplificación de Trámites a Corto y Mediano Plazo · Versión 2.0 (diciembre 2026)
-    <div class="small">Coordinación ejecutiva: VPRE – GIT TIC · 4 objetivos · 12 pasos · 8 indicadores · Horizonte: enero – septiembre de 2027.</div>
+    <div class="small">Coordinación ejecutiva: VPRE – GIT TIC · 4 objetivos · 12 pasos · 8 indicadores · Horizonte: enero – diciembre de 2027 (12 meses).</div>
   </div>
 </footer>
 
